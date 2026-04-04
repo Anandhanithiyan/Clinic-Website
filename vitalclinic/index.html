@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ta-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitalClinic — Trusted Healthcare in Chennai</title>
+  <meta name="description" content="VitalClinic provides trusted, compassionate medical care in Chennai. Book an appointment via WhatsApp or call. Experienced doctor, modern facility.">
+  <meta name="theme-color" content="#0e9e8e">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal:  { DEFAULT: '#0e9e8e', dark: '#0c8a7c', light: '#e6f7f5', mid: '#b2e6e0' },
+            navy:  { DEFAULT: '#0f2240', mid: '#1a3a5c' },
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            body:    ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: { '2xl': '1rem', '3xl': '1.5rem', '4xl': '2rem' },
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body text-navy bg-white">
+
+<!-- ════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<nav id="navbar" class="navbar-glass fixed top-0 left-0 right-0 z-50 py-4">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between gap-6">
+
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-2 font-display text-xl font-bold text-navy flex-shrink-0">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--teal-light)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </div>
+      <span>Vital<span style="color:var(--teal)">Clinic</span></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden lg:flex items-center gap-1 list-none">
+      <li><a href="#home"    class="text-sm text-gray-500 hover:text-navy px-3 py-2 rounded-lg hover:bg-gray-100 transition-all">Home</a></li>
+      <li><a href="#about"   class="text-sm text-gray-500 hover:text-navy px-3 py-2 rounded-lg hover:bg-gray-100 transition-all">About</a></li>
+      <li><a href="#doctor"  class="text-sm text-gray-500 hover:text-navy px-3 py-2 rounded-lg hover:bg-gray-100 transition-all">Doctor</a></li>
+      <li><a href="#why"     class="text-sm text-gray-500 hover:text-navy px-3 py-2 rounded-lg hover:bg-gray-100 transition-all">Why Us</a></li>
+      <li><a href="#reviews" class="text-sm text-gray-500 hover:text-navy px-3 py-2 rounded-lg hover:bg-gray-100 transition-all">Reviews</a></li>
+      <li><a href="#faq"     class="text-sm text-gray-500 hover:text-navy px-3 py-2 rounded-lg hover:bg-gray-100 transition-all">FAQ</a></li>
+      <li><a href="#contact" class="text-sm text-gray-500 hover:text-navy px-3 py-2 rounded-lg hover:bg-gray-100 transition-all">Contact</a></li>
+    </ul>
+
+    <!-- Desktop CTA -->
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="#" data-phone class="btn-navy-outline flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-full">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.27a2 2 0 012-2h3a2 2 0 012 1.72c.12.96.36 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.36 1.85.6 2.81.72A2 2 0 0122 14.92z"/></svg>
+        Call Now
+      </a>
+      <a href="#" data-book class="btn-teal flex items-center gap-2 text-sm font-medium px-5 py-2 rounded-full text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Appointment
+      </a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="hamburger" aria-label="Open menu" aria-expanded="false"
+      class="lg:hidden flex flex-col gap-[5px] p-2 rounded-lg hover:bg-gray-100 transition-all">
+      <span class="block w-5 h-0.5 bg-navy rounded transition-all duration-300"></span>
+      <span class="block w-5 h-0.5 bg-navy rounded transition-all duration-300"></span>
+      <span class="block w-5 h-0.5 bg-navy rounded transition-all duration-300"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="menuOverlay" class="fixed inset-0 bg-black/40 z-40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
+
+<!-- Mobile Menu Drawer -->
+<div id="mobileMenu" class="fixed top-0 right-0 bottom-0 w-72 bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 lg:hidden flex flex-col">
+  <div class="flex items-center justify-between p-5 border-b border-gray-100">
+    <span class="font-display font-bold text-lg text-navy">Vital<span style="color:var(--teal)">Clinic</span></span>
+    <button onclick="document.getElementById('mobileMenu').classList.add('translate-x-full');document.getElementById('menuOverlay').classList.add('opacity-0','pointer-events-none');document.body.style.overflow=''"
+      class="p-2 rounded-lg hover:bg-gray-100 transition-all">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="flex flex-col p-4 gap-1 flex-1">
+    <a href="#home"    class="mobile-nav-link text-gray-600 hover:text-navy hover:bg-gray-50 px-4 py-3 rounded-xl text-base transition-all">Home</a>
+    <a href="#about"   class="mobile-nav-link text-gray-600 hover:text-navy hover:bg-gray-50 px-4 py-3 rounded-xl text-base transition-all">About</a>
+    <a href="#doctor"  class="mobile-nav-link text-gray-600 hover:text-navy hover:bg-gray-50 px-4 py-3 rounded-xl text-base transition-all">Doctor</a>
+    <a href="#why"     class="mobile-nav-link text-gray-600 hover:text-navy hover:bg-gray-50 px-4 py-3 rounded-xl text-base transition-all">Why Us</a>
+    <a href="#reviews" class="mobile-nav-link text-gray-600 hover:text-navy hover:bg-gray-50 px-4 py-3 rounded-xl text-base transition-all">Reviews</a>
+    <a href="#faq"     class="mobile-nav-link text-gray-600 hover:text-navy hover:bg-gray-50 px-4 py-3 rounded-xl text-base transition-all">FAQ</a>
+    <a href="#contact" class="mobile-nav-link text-gray-600 hover:text-navy hover:bg-gray-50 px-4 py-3 rounded-xl text-base transition-all">Contact</a>
+  </nav>
+  <div class="p-5 border-t border-gray-100 flex flex-col gap-3">
+    <a href="#" data-book class="mobile-nav-link btn-teal text-white text-center py-3 px-4 rounded-full text-sm font-medium">Book Appointment</a>
+    <a href="#" data-phone class="mobile-nav-link btn-navy-outline text-center py-3 px-4 rounded-full text-sm font-medium">Call Now</a>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="home" class="hero-bg pt-28 pb-20 min-h-screen flex items-center">
+  <div class="max-w-6xl mx-auto px-6 w-full">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Left -->
+      <div class="reveal">
+        <!-- Eyebrow -->
+        <div class="flex items-center gap-3 mb-5">
+          <div class="pulse-dot w-2.5 h-2.5 rounded-full" style="background:var(--teal)"></div>
+          <span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--teal)">Trusted Healthcare · Chennai</span>
+        </div>
+
+        <h1 class="font-display text-5xl lg:text-6xl font-bold leading-tight mb-5">
+          Your Health Is Our <em class="not-italic" style="color:var(--teal)">First Priority</em>
+        </h1>
+        <p class="text-gray-500 text-lg leading-relaxed mb-8 max-w-lg">
+          நலமாக வாழுங்கள். Compassionate care from an experienced doctor — book your appointment in minutes via WhatsApp.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-3 mb-10">
+          <a href="#" data-book class="btn-teal flex items-center gap-2 text-white font-medium px-7 py-3.5 rounded-full text-base">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book Appointment
+          </a>
+          <a href="#" data-phone class="btn-navy-outline flex items-center gap-2 font-medium px-7 py-3.5 rounded-full text-base">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.27a2 2 0 012-2h3a2 2 0 012 1.72c.12.96.36 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.36 1.85.6 2.81.72A2 2 0 0122 14.92z"/></svg>
+            Call Clinic
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row flex flex-wrap gap-8">
+          <div data-stat class="flex flex-col">
+            <span class="stat-num font-display text-3xl font-bold text-navy leading-none">14+</span>
+            <span class="text-xs text-gray-400 mt-1">Years of Care</span>
+          </div>
+          <div class="w-px h-10 bg-gray-200 self-center hidden sm:block"></div>
+          <div data-stat class="flex flex-col">
+            <span class="stat-num font-display text-3xl font-bold text-navy leading-none">10K+</span>
+            <span class="text-xs text-gray-400 mt-1">Happy Patients</span>
+          </div>
+          <div class="w-px h-10 bg-gray-200 self-center hidden sm:block"></div>
+          <div data-stat class="flex flex-col">
+            <span class="stat-num font-display text-3xl font-bold text-navy leading-none">4.9★</span>
+            <span class="text-xs text-gray-400 mt-1">Patient Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right — Clinic Photo Card -->
+      <div class="reveal reveal-delay-2 hidden lg:block">
+        <div class="rounded-4xl overflow-hidden shadow-2xl border border-gray-100">
+          <!-- Photo Area -->
+          <div class="clinic-photo-wrap h-80 flex flex-col items-center justify-center relative">
+            <!-- Trust Badge -->
+            <div class="absolute top-4 left-4 bg-white rounded-full px-4 py-2 flex items-center gap-2 shadow-md">
+              <div class="w-2 h-2 rounded-full bg-green-500"></div>
+              <span class="text-xs font-semibold text-navy">Open Now</span>
+            </div>
+            <!-- Photo Placeholder -->
+            <div class="text-center z-10">
+              <div class="w-20 h-20 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background:rgba(14,158,142,.15)">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </div>
+              <p class="text-sm font-medium" style="color:var(--teal)">Clinic Photo</p>
+              <p class="text-xs text-gray-400 mt-0.5">Replace with clinic interior/exterior image</p>
+            </div>
+            <!-- Established Badge -->
+            <div class="absolute bottom-4 right-4 bg-white rounded-2xl px-4 py-2.5 shadow-md text-center">
+              <div class="font-display text-lg font-bold" style="color:var(--teal)">2010</div>
+              <div class="text-xs text-gray-400">Established</div>
+            </div>
+          </div>
+          <!-- Card Footer -->
+          <div class="bg-white p-5">
+            <div class="flex items-center gap-3 mb-1">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:var(--teal-light)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+              <h3 class="font-display text-base font-semibold text-navy" data-clinic-name>VitalClinic</h3>
+            </div>
+            <p class="text-sm text-gray-400">Serving Chennai families with trusted medical care</p>
+            <a href="#" data-book class="mt-4 btn-teal w-full flex items-center justify-center gap-2 text-white text-sm font-medium py-2.5 rounded-xl">
+              Book via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     ABOUT + TIMINGS
+════════════════════════════════════════ -->
+<section id="about" class="py-24 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left — Info -->
+      <div class="reveal">
+        <div class="section-label-line text-xs font-semibold tracking-widest uppercase mb-3" style="color:var(--teal)">About Us</div>
+        <h2 class="font-display text-4xl font-semibold text-navy mb-5">A Clinic Built on <em class="not-italic" style="color:var(--teal)">Trust &amp; Care</em></h2>
+        <p class="text-gray-500 leading-relaxed mb-4">
+          VitalClinic has been a trusted name in Chennai since 2010. Our experienced doctor provides personalized, patient-first care in a clean, modern, and welcoming environment.
+        </p>
+        <p class="text-gray-500 leading-relaxed mb-8">
+          நோயாளிகளுக்கு சிறந்த சிகிச்சை வழங்குவதே எங்கள் குறிக்கோள். We believe every patient deserves honest answers, respect, and care that truly fits their life.
+        </p>
+
+        <!-- Feature cards -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="reveal reveal-delay-1 bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3" style="background:var(--teal-light)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4 class="text-sm font-semibold text-navy mb-1">Trusted Doctor</h4>
+            <p class="text-xs text-gray-400 leading-relaxed">Board-certified, 12+ years experience</p>
+          </div>
+          <div class="reveal reveal-delay-2 bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3" style="background:var(--teal-light)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <h4 class="text-sm font-semibold text-navy mb-1">Easy Booking</h4>
+            <p class="text-xs text-gray-400 leading-relaxed">Book via WhatsApp in minutes</p>
+          </div>
+          <div class="reveal reveal-delay-3 bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3" style="background:var(--teal-light)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h4 class="text-sm font-semibold text-navy mb-1">Hygienic</h4>
+            <p class="text-xs text-gray-400 leading-relaxed">Clean, sanitized facility always</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right — Timings Card -->
+      <div class="reveal reveal-delay-2">
+        <div class="bg-white rounded-4xl shadow-lg border border-gray-100 overflow-hidden">
+          <!-- Header -->
+          <div class="p-6 pb-4" style="background:linear-gradient(135deg,var(--teal-light),#f0f7ff)">
+            <div class="flex items-center gap-3 mb-1">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--teal)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-semibold text-navy">Clinic Timings</h3>
+                <p class="text-xs text-gray-400">கிளினிக் நேரம்</p>
+              </div>
+            </div>
+          </div>
+          <!-- Timings List -->
+          <div class="p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between py-3.5 px-4 rounded-2xl" style="background:var(--teal-light)">
+              <div>
+                <div class="text-sm font-semibold text-navy">Monday – Saturday</div>
+                <div class="text-xs text-gray-400">திங்கள் – சனி</div>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-semibold" style="color:var(--teal)">Morning 9:00 – Afternoon 1:00</div>
+                <div class="text-xs text-gray-400">9:00 AM – 1:00 PM</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-3.5 px-4 rounded-2xl" style="background:var(--teal-light)">
+              <div>
+                <div class="text-sm font-semibold text-navy">Monday – Saturday</div>
+                <div class="text-xs text-gray-400">திங்கள் – சனி</div>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-semibold" style="color:var(--teal)">Evening 5:00 – Night 9:00</div>
+                <div class="text-xs text-gray-400">5:00 PM – 9:00 PM</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-3.5 px-4 rounded-2xl bg-red-50">
+              <div>
+                <div class="text-sm font-semibold text-navy">Sunday</div>
+                <div class="text-xs text-gray-400">ஞாயிறு </div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-semibold text-red-500 bg-red-100 px-3 py-1 rounded-full">Emergency Only</span>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-100 pt-4">
+              <p class="text-xs text-gray-400 text-center mb-3">நேரடியாக வாருங்கள் · Walk-ins welcome (subject to availability)</p>
+              <a href="#" data-book class="btn-teal w-full flex items-center justify-center gap-2 text-white text-sm font-medium py-3 rounded-xl">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Book an Appointment Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     DOCTOR
+════════════════════════════════════════ -->
+<section id="doctor" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <div class="section-label-line inline-flex items-center text-xs font-semibold tracking-widest uppercase mb-3" style="color:var(--teal)">Our Doctor</div>
+      <h2 class="reveal font-display text-4xl font-semibold text-navy">Meet Your Doctor</h2>
+      <p class="reveal reveal-delay-1 text-gray-400 mt-3 max-w-md mx-auto text-sm">Experienced, caring, and dedicated to your wellbeing — in Tamil, English, and Hindi.</p>
+    </div>
+
+    <!-- Single Doctor Card — premium centered layout -->
+    <div class="reveal reveal-delay-2 max-w-2xl mx-auto">
+      <div class="card-hover bg-white rounded-4xl overflow-hidden shadow-xl border border-gray-100">
+        <div class="grid sm:grid-cols-2">
+          <!-- Photo -->
+          <div class="h-72 sm:h-auto flex items-center justify-center relative" style="background:linear-gradient(145deg,#e6f7f5 0%,#cce8f6 100%)">
+            <!-- Placeholder shown when no photo -->
+            <div class="text-center" id="doctorPhotoPlaceholder">
+              <div class="w-20 h-20 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(14,158,142,.15)">
+                <svg width="36" height="36" viewBox="0 0 56 56" fill="none" stroke="var(--teal)" stroke-width="1.3"><circle cx="28" cy="20" r="10"/><path d="M10 50c0-9.94 8.06-18 18-18s18 8.06 18 18"/></svg>
+              </div>
+              <p class="text-xs" style="color:var(--teal)">Doctor Photo</p>
+              <p class="text-xs text-gray-400 mt-0.5">Replace in config.js</p>
+            </div>
+            <!-- Actual photo (hidden until src set) -->
+            <img data-doctor-photo src="" alt="Doctor" class="absolute inset-0 w-full h-full object-cover object-top hidden">
+            <!-- Badge -->
+            <div class="absolute bottom-3 left-3 bg-white rounded-full px-3 py-1.5 shadow text-xs font-semibold" style="color:var(--teal)" data-doctor-badge>MBBS · MD</div>
+          </div>
+
+          <!-- Info -->
+          <div class="p-8 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider mb-3 px-3 py-1 rounded-full w-fit" style="background:var(--teal-light);color:var(--teal)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="var(--teal)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              Chief Physician
+            </div>
+            <h3 class="font-display text-2xl font-bold text-navy mb-1" data-doctor-name>Dr. Kavitha Rajan</h3>
+            <p class="text-sm font-medium mb-3" style="color:var(--teal)" data-doctor-qual>MBBS, MD — General Physician</p>
+            <div class="flex items-center gap-1.5 text-xs text-gray-400 mb-4">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span data-doctor-exp>12 Years of Experience</span>
+            </div>
+            <p class="text-sm text-gray-500 leading-relaxed mb-6" data-doctor-bio>
+              Dr. Kavitha Rajan is a trusted family physician known for her patient-first approach and compassionate care.
+            </p>
+            <!-- Languages -->
+            <div class="flex gap-2 mb-6">
+              <span class="text-xs px-3 py-1 rounded-full bg-gray-100 text-gray-500">தமிழ்</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-gray-100 text-gray-500">English</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-gray-100 text-gray-500">Hindi</span>
+            </div>
+            <a href="#" data-book class="btn-teal flex items-center justify-center gap-2 text-white text-sm font-medium py-3 rounded-xl">
+              Book Consultation
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     WHY CHOOSE US
+════════════════════════════════════════ -->
+<section id="why" class="py-24 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <div class="section-label-line inline-flex items-center text-xs font-semibold tracking-widest uppercase mb-3" style="color:var(--teal)">Why VitalClinic</div>
+      <h2 class="reveal font-display text-4xl font-semibold text-navy">Why Patients Choose Us</h2>
+      <p class="reveal reveal-delay-1 text-gray-400 mt-3 max-w-md mx-auto text-sm">எங்களை நம்புகிறார்கள் — Because we earn trust, one patient at a time.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="reveal reveal-delay-1 bg-white rounded-3xl p-7 border border-gray-100 shadow-sm card-hover">
+        <div class="why-num mb-3">01</div>
+        <h3 class="font-body font-semibold text-navy text-base mb-2">Experienced Physician</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">12+ years of clinical expertise across family medicine, preventive care, and chronic disease management.</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-white rounded-3xl p-7 border border-gray-100 shadow-sm card-hover">
+        <div class="why-num mb-3">02</div>
+        <h3 class="font-body font-semibold text-navy text-base mb-2">Personalised Treatment</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">No generic prescriptions. Every plan is tailored to your specific health needs and lifestyle.</p>
+      </div>
+      <div class="reveal reveal-delay-3 bg-white rounded-3xl p-7 border border-gray-100 shadow-sm card-hover">
+        <div class="why-num mb-3">03</div>
+        <h3 class="font-body font-semibold text-navy text-base mb-2">Modern Equipment</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Advanced diagnostic tools ensure accurate, fast results — so treatment can begin without delay.</p>
+      </div>
+      <div class="reveal reveal-delay-1 bg-white rounded-3xl p-7 border border-gray-100 shadow-sm card-hover">
+        <div class="why-num mb-3">04</div>
+        <h3 class="font-body font-semibold text-navy text-base mb-2">Hygienic &amp; Safe</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Strict sanitisation and sterilisation protocols maintained at all times. Your safety comes first.</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-white rounded-3xl p-7 border border-gray-100 shadow-sm card-hover">
+        <div class="why-num mb-3">05</div>
+        <h3 class="font-body font-semibold text-navy text-base mb-2">WhatsApp Booking</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Book, confirm, or reschedule your appointment instantly via WhatsApp — quick and hassle-free.</p>
+      </div>
+      <div class="reveal reveal-delay-3 bg-white rounded-3xl p-7 border border-gray-100 shadow-sm card-hover">
+        <div class="why-num mb-3">06</div>
+        <h3 class="font-body font-semibold text-navy text-base mb-2">Speaks Tamil</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">தமிழில் பேசுகிறோம். Explain your symptoms comfortably in your own language — always.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════ -->
+<section id="reviews" class="py-24 reviews-bg">
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-12">
+      <div class="inline-flex items-center text-xs font-semibold tracking-widest uppercase mb-3" style="color:var(--teal-mid)">
+        <span class="inline-block w-6 h-0.5 rounded mr-2" style="background:var(--teal-mid)"></span>
+        Patient Reviews
+      </div>
+      <h2 class="reveal font-display text-4xl font-semibold text-white mb-3">What Our Patients Say</h2>
+      <p class="reveal reveal-delay-1 text-white/50 text-sm max-w-sm mx-auto">Real words from patients who trust VitalClinic with their family's health.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Review 1 -->
+      <div class="reveal reveal-delay-1 review-glass rounded-3xl p-7">
+        <div class="flex gap-0.5 mb-5">
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-white/80 text-sm leading-relaxed italic mb-6">"எங்கள் குடும்பம் முழுவதும் VitalClinic-ஐ நம்புகிறோம். Doctor Kavitha மிகவும் அனுதாபமாகவும் நேர்மையாகவும் இருக்கிறார். The diagnosis is always accurate and the clinic is spotlessly clean."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-semibold text-white text-sm" style="background:rgba(14,158,142,.35)">MR</div>
+          <div>
+            <div class="text-sm font-medium text-white">Murugan Rajan</div>
+            <div class="text-xs text-white/40">Patient since 2019 · Diabetes Care</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="reveal reveal-delay-2 review-glass rounded-3xl p-7">
+        <div class="flex gap-0.5 mb-5">
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-white/80 text-sm leading-relaxed italic mb-6">"WhatsApp-ல் appointment பண்ணினேன், அதே நாள் slot கிடைச்சது. என் குழந்தைக்கு fever இருந்தது — Doctor very patient-ஆ treat பண்ணினாங்க. Highly recommended for families."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-semibold text-white text-sm" style="background:rgba(37,99,235,.3)">SP</div>
+          <div>
+            <div class="text-sm font-medium text-white">Selvi Pandian</div>
+            <div class="text-xs text-white/40">Patient since 2021 · Paediatric</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="reveal reveal-delay-3 review-glass rounded-3xl p-7">
+        <div class="flex gap-0.5 mb-5">
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-white/80 text-sm leading-relaxed italic mb-6">"I've been managing my blood pressure with Dr. Kavitha's guidance for 3 years. She takes time to explain everything clearly and follows up personally. தமிழில் பேசுவது மிகவும் comfortable-ஆ இருக்கு."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-semibold text-white text-sm" style="background:rgba(147,51,234,.3)">VK</div>
+          <div>
+            <div class="text-sm font-medium text-white">Vijaya Kumar</div>
+            <div class="text-xs text-white/40">Patient since 2020 · Hypertension</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 4 -->
+      <div class="reveal reveal-delay-1 review-glass rounded-3xl p-7">
+        <div class="flex gap-0.5 mb-5">
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-white/80 text-sm leading-relaxed italic mb-6">"என் அப்பா, அம்மா இருவரும் regular-ஆ VitalClinic வருகிறார்கள். Staff மிகவும் அன்பாக இருக்கிறார்கள். The reports come fast and Doctor explains every detail patiently."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-semibold text-white text-sm" style="background:rgba(14,158,142,.3)">KS</div>
+          <div>
+            <div class="text-sm font-medium text-white">Karthik Sundar</div>
+            <div class="text-xs text-white/40">Patient since 2018 · General Medicine</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 5 -->
+      <div class="reveal reveal-delay-2 review-glass rounded-3xl p-7">
+        <div class="flex gap-0.5 mb-5">
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-white/80 text-sm leading-relaxed italic mb-6">"Full body checkup package is thorough and affordable. Results were explained clearly. நான் நம்பகமான clinic என்று தேடினேன் — VitalClinic பார்த்தேன், satisfied ஆனேன்."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-semibold text-white text-sm" style="background:rgba(220,38,38,.25)">PR</div>
+          <div>
+            <div class="text-sm font-medium text-white">Priya Raghunathan</div>
+            <div class="text-xs text-white/40">Patient since 2022 · Health Checkup</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 6 -->
+      <div class="reveal reveal-delay-3 review-glass rounded-3xl p-7">
+        <div class="flex gap-0.5 mb-5">
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-white/80 text-sm leading-relaxed italic mb-6">"The WhatsApp booking system is brilliant. I messaged at 8 PM and had my slot confirmed within minutes. Doctor Kavitha remembered my previous visit history — that level of personal care is rare."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-semibold text-white text-sm" style="background:rgba(217,119,6,.3)">AN</div>
+          <div>
+            <div class="text-sm font-medium text-white">Anand Natarajan</div>
+            <div class="text-xs text-white/40">Patient since 2023 · Follow-up Care</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     FAQ
+════════════════════════════════════════ -->
+<section id="faq" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <div class="section-label-line inline-flex items-center text-xs font-semibold tracking-widest uppercase mb-3" style="color:var(--teal)">FAQs</div>
+      <h2 class="reveal font-display text-4xl font-semibold text-navy">Frequently Asked Questions</h2>
+      <p class="reveal reveal-delay-1 text-gray-400 mt-3 max-w-md mx-auto text-sm">கேள்விகள் இருந்தால் நேரடியாக WhatsApp-ல் கேளுங்கள் — we're happy to help.</p>
+    </div>
+    <div class="max-w-2xl mx-auto flex flex-col gap-3">
+
+      <div class="faq-item reveal reveal-delay-1 bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-transparent border-none font-body text-base font-medium text-navy cursor-pointer">
+          How do I book an appointment?
+          <div class="faq-icon-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-500 leading-relaxed">The easiest way is to click "Book Appointment" on this page — it opens a pre-filled WhatsApp message to the clinic. You can also call us directly. We confirm all slots within 30 minutes during clinic hours.</div></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-2 bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-transparent border-none font-body text-base font-medium text-navy cursor-pointer">
+          Do you accept walk-in patients?
+          <div class="faq-icon-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-500 leading-relaxed">Yes, walk-ins are welcome, but appointment holders receive priority. To avoid waiting, we recommend booking in advance via WhatsApp or phone.</div></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-3 bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-transparent border-none font-body text-base font-medium text-navy cursor-pointer">
+          What are the clinic timings?
+          <div class="faq-icon-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-500 leading-relaxed">Monday to Saturday: 9:00 AM – 1:00 PM (Morning) and 5:00 PM – 9:00 PM (Evening). Sunday: Emergency helpline only. திங்கள் – சனி கிளினிக் திறந்திருக்கும்.</div></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-1 bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-transparent border-none font-body text-base font-medium text-navy cursor-pointer">
+          Is emergency consultation available?
+          <div class="faq-icon-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-500 leading-relaxed">For urgent cases during clinic hours, we accommodate you on priority. Call us directly for emergencies. For life-threatening situations, please visit the nearest government hospital emergency ward immediately.</div></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-2 bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-transparent border-none font-body text-base font-medium text-navy cursor-pointer">
+          Does the doctor speak Tamil?
+          <div class="faq-icon-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-500 leading-relaxed">ஆம்! Dr. Kavitha Rajan தமிழில் பேசுகிறார். You can comfortably explain your symptoms in Tamil. English and Hindi are also spoken.</div></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-3 bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-transparent border-none font-body text-base font-medium text-navy cursor-pointer">
+          How quickly will I get a response on WhatsApp?
+          <div class="faq-icon-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-500 leading-relaxed">During clinic hours, we typically respond within 15–30 minutes. After hours messages are attended to first thing the next morning. WhatsApp is the fastest way to reach us and book your slot.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════ -->
+<section class="cta-gradient py-24 text-center">
+  <div class="max-w-2xl mx-auto px-6 relative z-10">
+    <div class="reveal inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase px-4 py-2 rounded-full mb-6" style="background:rgba(255,255,255,.15);color:#fff">
+      உங்கள் ஆரோக்கியம் முக்கியம்
+    </div>
+    <h2 class="reveal font-display text-4xl lg:text-5xl font-semibold text-white mb-4">Don't Wait — Book Your Appointment Today</h2>
+    <p class="reveal reveal-delay-1 text-white/70 text-base mb-10 leading-relaxed">Our doctor is ready to see you. One WhatsApp message is all it takes to secure your slot.</p>
+    <div class="reveal reveal-delay-2 flex flex-wrap gap-4 justify-center">
+      <a href="#" data-book class="btn-white-solid flex items-center gap-2 px-8 py-4 rounded-full text-base font-semibold">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Appointment
+      </a>
+      <a href="#" data-phone class="btn-outline-white flex items-center gap-2 px-8 py-4 rounded-full text-base font-medium">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.27a2 2 0 012-2h3a2 2 0 012 1.72c.12.96.36 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.36 1.85.6 2.81.72A2 2 0 0122 14.92z"/></svg>
+        Call Clinic
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════ -->
+<section id="contact" class="py-24 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <div class="section-label-line inline-flex items-center text-xs font-semibold tracking-widest uppercase mb-3" style="color:var(--teal)">Get in Touch</div>
+      <h2 class="reveal font-display text-4xl font-semibold text-navy">Contact &amp; Book Your Visit</h2>
+      <p class="reveal reveal-delay-1 text-gray-400 mt-3 max-w-md mx-auto text-sm">தொடர்பு கொள்ளுங்கள் — reach out by call or fill the form to book via WhatsApp.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Contact Info -->
+      <div class="flex flex-col gap-5">
+        <div class="reveal reveal-delay-1 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--teal-light);color:var(--teal)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-navy mb-1">Clinic Address</h4>
+            <p class="text-sm text-gray-400 leading-relaxed" data-address>12, Anna Nagar Main Road,<br>Near Government Hospital,<br>Chennai — 600 040</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--teal-light);color:var(--teal)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.27a2 2 0 012-2h3a2 2 0 012 1.72c.12.96.36 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.36 1.85.6 2.81.72A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-navy mb-1">Phone</h4>
+            <a href="#" data-phone data-phone-text class="text-sm font-medium" style="color:var(--teal)">+91 8667476313</a>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-3 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-green-50 text-green-600">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-navy mb-1">Email</h4>
+            <a data-email href="#" class="text-sm" style="color:var(--teal)">info@vitalclinic.in</a>
+          </div>
+        </div>
+
+        <div class="reveal flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--teal-light);color:var(--teal)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-navy mb-1">Timings</h4>
+            <p class="text-sm text-gray-400 leading-relaxed">Mon – Sat: 9:00 AM – 1:00 PM &amp; 5:00 PM – 9:00 PM<br><span class="text-red-400">Sunday: Emergency only</span></p>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="reveal reveal-delay-1 map-placeholder rounded-3xl h-52 flex flex-col items-center justify-center gap-2" data-map>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="text-sm text-gray-400">Google Maps embed</span>
+          <span class="text-xs text-gray-300">Paste your embed URL in config.js → mapEmbed</span>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="reveal reveal-delay-2 bg-white rounded-4xl shadow-xl border border-gray-100 p-8">
+        <h3 class="font-display text-2xl font-semibold text-navy mb-1">Book a Consultation</h3>
+        <p class="text-sm text-gray-400 mb-7">Fill in your details — we'll send you a WhatsApp confirmation.</p>
+
+        <form id="contactForm">
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-navy mb-1.5">Full Name</label>
+            <input id="f-name" type="text" required placeholder="உங்கள் பெயர் / Your name" class="form-input">
+          </div>
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-navy mb-1.5">Phone Number</label>
+            <input id="f-phone" type="tel" required placeholder="+91 XXXXXXXXXX" class="form-input">
+          </div>
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-navy mb-1.5">Service Required</label>
+            <select id="f-service" class="form-input">
+              <option value="">சேவையை தேர்வு செய்யுங்கள் / Select a service…</option>
+              <option>General Consultation</option>
+              <option>Preventive Care</option>
+              <option>Diagnostics / Blood Tests</option>
+              <option>Chronic Disease Management</option>
+              <option>Women's Health</option>
+              <option>Paediatric Care</option>
+              <option>Full Body Health Checkup</option>
+              <option>Follow-up Visit</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-navy mb-1.5">Message <span class="text-gray-300 font-normal">(Optional)</span></label>
+            <textarea id="f-message" rows="3" placeholder="உங்கள் அறிகுறிகளை சுருக்கமாக சொல்லுங்கள்…" class="form-input resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-teal w-full flex items-center justify-center gap-2 text-white font-medium py-3.5 rounded-xl text-base">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Send via WhatsApp
+          </button>
+          <p class="text-xs text-gray-300 text-center mt-3">Clicking sends your details directly to the clinic via WhatsApp</p>
+        </form>
+
+        <!-- Success State -->
+        <div id="formSuccess" style="display:none" class="flex-col items-center justify-center text-center py-8">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background:var(--teal-light)">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-navy mb-2">WhatsApp Opened!</h3>
+          <p class="text-sm text-gray-400">Your details have been sent to VitalClinic via WhatsApp. We'll confirm your slot shortly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer-bg py-16 pb-8">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(14,158,142,.2)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+          <span class="font-display text-lg font-bold text-white" data-clinic-name>VitalClinic</span>
+        </div>
+        <p class="text-sm text-white/50 leading-relaxed max-w-xs mb-5">
+          Trusted, compassionate medical care for Chennai families since 2010. நலமாக வாழுங்கள்.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center border border-white/10 hover:border-teal-DEFAULT transition-all" style="background:rgba(255,255,255,.06)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white" opacity=".7"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center border border-white/10 hover:border-teal-DEFAULT transition-all" style="background:rgba(255,255,255,.06)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" data-book class="w-9 h-9 rounded-xl flex items-center justify-center border border-white/10 hover:border-teal-DEFAULT transition-all" style="background:rgba(255,255,255,.06)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white" opacity=".7"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-white mb-5">Quick Links</h4>
+        <ul class="flex flex-col gap-2.5 list-none">
+          <li><a href="#home"    class="text-sm text-white/50 hover:text-teal-DEFAULT transition-colors" style="--tw-text-opacity:1">Home</a></li>
+          <li><a href="#about"   class="text-sm text-white/50 hover:text-teal-DEFAULT transition-colors">About</a></li>
+          <li><a href="#doctor"  class="text-sm text-white/50 hover:text-teal-DEFAULT transition-colors">Our Doctor</a></li>
+          <li><a href="#why"     class="text-sm text-white/50 hover:text-teal-DEFAULT transition-colors">Why Us</a></li>
+          <li><a href="#reviews" class="text-sm text-white/50 hover:text-teal-DEFAULT transition-colors">Reviews</a></li>
+          <li><a href="#faq"     class="text-sm text-white/50 hover:text-teal-DEFAULT transition-colors">FAQ</a></li>
+          <li><a href="#contact" class="text-sm text-white/50 hover:text-teal-DEFAULT transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-white mb-5">Contact</h4>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-start gap-2 text-sm text-white/50">
+            <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0" style="color:var(--teal)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Anna Nagar, Chennai</span>
+          </div>
+          <div class="flex items-start gap-2 text-sm text-white/50">
+            <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0" style="color:var(--teal)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.27a2 2 0 012-2h3a2 2 0 012 1.72c.12.96.36 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.36 1.85.6 2.81.72A2 2 0 0122 14.92z"/></svg>
+            <span>+91 8667476313</span><!-- REPLACE PHONE -->
+          </div>
+          <div class="flex items-start gap-2 text-sm text-white/50">
+            <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0" style="color:var(--teal)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Mon–Sat: 9AM–1PM, 5PM–9PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-white/30">&copy; 2024 VitalClinic. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="#" class="text-xs text-white/30 hover:text-white/60 transition-colors">Privacy Policy</a>
+        <a href="#" class="text-xs text-white/30 hover:text-white/60 transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════
+     MOBILE BOTTOM BAR
+════════════════════════════════════════ -->
+<div class="mobile-bar">
+  <a href="#" data-phone class="flex-1 btn-navy-outline flex items-center justify-center gap-2 py-3 rounded-full text-sm font-medium border border-gray-200">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.27a2 2 0 012-2h3a2 2 0 012 1.72c.12.96.36 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.36 1.85.6 2.81.72A2 2 0 0122 14.92z"/></svg>
+    Call Now
+  </a>
+  <a href="#" data-book class="flex-1 btn-teal flex items-center justify-center gap-2 py-3 rounded-full text-sm font-medium text-white">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Book Appointment
+  </a>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SCRIPTS — load config first, then main
+════════════════════════════════════════ -->
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
